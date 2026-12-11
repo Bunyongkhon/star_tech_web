@@ -1,18 +1,12 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import "tailwindcss"
+import "tailwindcss";
+import Navbar from "./components/Navbar";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <h1 className='ml-50 mt-50'> Hello Bro Dom </h1>
-      
+      <Navbar />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
