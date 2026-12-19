@@ -1,7 +1,5 @@
 
 export default function ProductCard ({product}){
-    const total = product.price * product.Qty;
-    console.log("Product Data:", product);
     return (
         <section>
             <img src={product.image} alt={product.name}

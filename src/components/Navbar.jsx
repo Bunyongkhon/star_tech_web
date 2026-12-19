@@ -18,7 +18,7 @@ function Navbar() {
 
 
   function InputHandler(event){
-  console.log(event.target.value)
+  
   setSearchText (event.target.value);
   
   }

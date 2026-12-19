@@ -1,3 +1,5 @@
+
+
 import cattablet from "../assets/cattablet.jpeg"
 import catphone from "../assets/catphone.jpeg"
 import cataccessory from "../assets/cataccessory.jpeg"
@@ -15,7 +17,8 @@ import ProductCard from "../components/ProductCard";
 
 
 
-function Home (){
+function Home ({onAddToCart,onViewCart}){
+
     const categories = [
         {src: catphone, alt:"Phone"},
         {src: cattablet, alt:"Tablets"},
@@ -68,15 +71,12 @@ function Home (){
             stock: true
         }
     ]
-    function handleAddToCart(product){
-        alert("Product Name : "+product.name+"// Product Price : $"+ product.price);
-    }
+    
     
     return(
         <main>
             
             <section className="border"> 
-                <Navbar />
                 <HeroSlider/>
 
                 <h1>Product Feature</h1>
@@ -88,10 +88,11 @@ function Home (){
                             product={phoneItem}
                             />
                             {phoneItem.stock ? (<p className="bg-green-300">In Stock</p>) : (<p className="bg-red-300">Out Stock</p>)}
-                            {phoneItem.stock && (<button className="bg-blue-400 rounded p-2 cursor-pointer" onClick={() => handleAddToCart(phoneItem)}>Add to Cart</button>)}
+                            {phoneItem.stock && (<button className="bg-blue-400 rounded p-2 cursor-pointer" onClick={() => onAddToCart(phoneItem)}>Add to Cart</button>)}
+                            
                         </article>
                     ))}
-                    
+                    <button onClick={onViewCart} className="bg-orange-500 text-white p-2 rounded" > View Cart </button>
                     
                 </div>
                 <h1>Categories </h1>
