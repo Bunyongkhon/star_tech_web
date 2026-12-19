@@ -7,8 +7,21 @@ import {
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 
+
+
+
+
 function Navbar() {
+  const [searchText, setSearchText] = useState("");
+
   const [menuOpen, setMenuOpen] = useState(false);
+
+
+  function InputHandler(event){
+  console.log(event.target.value)
+  setSearchText (event.target.value);
+  
+  }
 
   return (
     <header className="w-full fixed inset-x-0 top-0 z-50 bg-white border-b border-slate-200">
@@ -46,6 +59,10 @@ function Navbar() {
         </div>
 
         <div className="h-full flex items-center gap-4 text-[17px] text-slate-800">
+          <p>hello guy :{searchText}</p>
+          <input onChange={InputHandler} className="border rounded"/>
+          
+         
           <button
             aria-label="Search"
             className="hover:text-black transition-colors cursor-pointer"
