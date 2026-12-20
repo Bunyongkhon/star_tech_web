@@ -109,7 +109,7 @@ function Home ({onAddToCart,onViewCart}){
                             <img 
                             src={item.src}
                             alt={item.alt}
-                            className="w-full aspect-[4/3] object-cover"
+                            className="w-full aspect-4/3 object-cover"
                             />
                         </article>
                     ))}

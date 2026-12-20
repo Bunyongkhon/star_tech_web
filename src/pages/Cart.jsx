@@ -1,4 +1,4 @@
-export default function Cart({ cartItems, onViewHome }) {
+export default function Cart({ cartItems, onViewHome, onRemoveItem }) {
 
     return (
         <main className="p-5">
@@ -20,7 +20,7 @@ export default function Cart({ cartItems, onViewHome }) {
                 cartItems.map((item, index) => (
                     <article
                         key={`${item.id}-${index}`}
-                        className="border p-4 mb-3 flex gap-4">
+                        className="border p-4 mb-3 flex gap-4 items-center">
 
                         <img
                             src={item.image}
@@ -37,6 +37,8 @@ export default function Cart({ cartItems, onViewHome }) {
 
                             <p>Price: ${item.price}</p>
                         </div>
+                        <button onClick={()=>onRemoveItem(item.id)}
+                        className="p-2 rounded bg-red-500 text-white font-bold items-center self-center h-fit ml-auto cursor-pointer">Remove</button>
 
                     </article>
                 ))

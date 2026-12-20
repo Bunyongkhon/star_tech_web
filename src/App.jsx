@@ -17,6 +17,12 @@ function App() {
     alert("Add Success");
     setCartItems([...cartItems, product]);
   }
+
+  function removeItemFromCart(productId){
+    setCartItems(
+      cartItems.filter((item) => item.id !== productId)
+    );
+  }
   return (
     <>
       <Navbar />
@@ -32,6 +38,7 @@ function App() {
                 <Cart
                     cartItems={cartItems}
                     onViewHome={() => setCurrentPage("home")}
+                    onRemoveItem={removeItemFromCart}
                 />
       )}
       <Footer/>
