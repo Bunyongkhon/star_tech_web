@@ -36,6 +36,7 @@ export default function Cart({ cartItems, onViewHome, onRemoveItem }) {
                             <p>Brand: {item.brand}</p>
 
                             <p>Price: ${item.price}</p>
+                            <p>Quantity :{item.quantity}</p>
                         </div>
                         <button onClick={()=>onRemoveItem(item.id)}
                         className="p-2 rounded bg-red-500 text-white font-bold items-center self-center h-fit ml-auto cursor-pointer">Remove</button>

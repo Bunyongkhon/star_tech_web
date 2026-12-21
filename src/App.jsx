@@ -14,8 +14,21 @@ function App() {
   const [currentPage, setCurrentPage] = useState("home");
 
   function handleAddToCart(product){
+
+    setCartItems((previousItems) => {
+      const existingProduct = previousItems.find((item)=>
+        item.id === product.id
+      );
+
+      if(existingProduct){
+        return previousItems.map((item)=>
+          item.id === product.id ? {...item, quantity: item.quantity + 1} : item
+        );
+      }
+
+      return [...previousItems,{...product, quantity: 1}];
+    });
     alert("Add Success");
-    setCartItems([...cartItems, product]);
   }
 
   function removeItemFromCart(productId){

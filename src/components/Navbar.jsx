@@ -25,7 +25,7 @@ function Navbar() {
 
   return (
     <header className="w-full fixed inset-x-0 top-0 z-50 bg-white border-b border-slate-200">
-      <nav className="h-[52px] px-4 md:px-8 lg:px-14 flex items-center justify-between">
+      <nav className="h-52px px-4 md:px-8 lg:px-14 flex items-center justify-between">
         <div className="h-full flex items-center gap-10">
           <a
             href="#"
