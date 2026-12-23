@@ -31,6 +31,32 @@ function App() {
     alert("Add Success");
   }
 
+
+  // Increase function for add to cart 
+  function handleIncreaseQuantity(productId){
+    setCartItems((previousItems) =>
+      previousItems.map((item)=>
+      item.id === productId ?
+      {...item, quantity: item.quantity + 1}
+      : item
+    )
+    );
+  }
+
+
+
+  // Decrease function for add to cart 
+
+  function handleDecreaseQuantity(productId){
+    setCartItems((previousItems) =>
+      previousItems.map((item) =>
+        item.id === productId ?
+        {...item, quantity: Math.max(1,item.quantity - 1)}
+        :item
+      )
+    );
+  }
+  
   function removeItemFromCart(productId){
     setCartItems(
       cartItems.filter((item) => item.id !== productId)
@@ -52,6 +78,8 @@ function App() {
                     cartItems={cartItems}
                     onViewHome={() => setCurrentPage("home")}
                     onRemoveItem={removeItemFromCart}
+                    onIncrease={handleIncreaseQuantity}
+                    onDecrease={handleDecreaseQuantity}
                 />
       )}
       <Footer/>

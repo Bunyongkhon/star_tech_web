@@ -1,5 +1,9 @@
-export default function Cart({ cartItems, onViewHome, onRemoveItem }) {
+export default function Cart({ cartItems, onViewHome, onRemoveItem, onIncrease, onDecrease }) {
 
+    const totalPrice = cartItems.reduce(
+        (total,item) => total + item.price * item.quantity ,0
+    );
+    console.log(cartItems);
     return (
         <main className="p-5">
 
@@ -37,14 +41,30 @@ export default function Cart({ cartItems, onViewHome, onRemoveItem }) {
 
                             <p>Price: ${item.price}</p>
                             <p>Quantity :{item.quantity}</p>
+                            
+                        
                         </div>
+                        <div className="flex gap-5">
+                            <button className="bg-red-500 rounded-full w-7 h-7 mt-3 mb-3 cursor-pointer"
+                            onClick={() => onDecrease(item.id)}>
+                                -
+                            </button>
+                            <p className="mt-3 mb-3">{item.quantity}</p>
+                            <button className="bg-green-500 rounded-full w-7 h-7 mt-3 mb-3 cursor-pointer"
+                            onClick={() => onIncrease(item.id)}>
+                                +
+                            </button>
+                        </div>
+                        
                         <button onClick={()=>onRemoveItem(item.id)}
                         className="p-2 rounded bg-red-500 text-white font-bold items-center self-center h-fit ml-auto cursor-pointer">Remove</button>
 
                     </article>
+                    
                 ))
+                
             )}
-
+            <p>Total Price :$ {totalPrice}</p>
         </main>
     );
 }

@@ -8,7 +8,6 @@ import sumsong from "../assets/sumsong26.jpeg";
 import vivo from "../assets/vivo.jpeg";
 import xoime from "../assets/xoime.jpeg";
 
-import Navbar from "../components/Navbar";
 import HeroSlider from "../components/HeroSlider";
 import ProductCard from "../components/ProductCard";
 
@@ -88,6 +87,7 @@ function Home ({onAddToCart,onViewCart}){
                             product={phoneItem}
                             />
                             {phoneItem.stock ? (<p className="bg-green-300">In Stock</p>) : (<p className="bg-red-300">Out Stock</p>)}
+                            
                             {phoneItem.stock && (<button className="bg-blue-400 rounded p-2 cursor-pointer" onClick={() => onAddToCart(phoneItem)}>Add to Cart</button>)}
                             
                         </article>

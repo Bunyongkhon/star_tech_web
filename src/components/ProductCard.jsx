@@ -8,7 +8,7 @@ export default function ProductCard ({product}){
             <div>
                 <p>Phone Name: {product.name}</p>
                 <p>Price: ${product.price}</p>
-               
+                
             </div>
             
         </section>
