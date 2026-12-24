@@ -58,8 +58,8 @@ function App() {
   }
   
   function removeItemFromCart(productId){
-    setCartItems(
-      cartItems.filter((item) => item.id !== productId)
+    setCartItems((previousItems)=>
+      previousItems.filter((item) => item.id !== productId)
     );
   }
   return (

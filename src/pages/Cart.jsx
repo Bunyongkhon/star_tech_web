@@ -3,7 +3,7 @@ export default function Cart({ cartItems, onViewHome, onRemoveItem, onIncrease, 
     const totalPrice = cartItems.reduce(
         (total,item) => total + item.price * item.quantity ,0
     );
-    console.log(cartItems);
+
     return (
         <main className="p-5">
 
@@ -23,7 +23,7 @@ export default function Cart({ cartItems, onViewHome, onRemoveItem, onIncrease, 
             ) : (
                 cartItems.map((item, index) => (
                     <article
-                        key={`${item.id}-${index}`}
+                        key={`${item.id}`}
                         className="border p-4 mb-3 flex gap-4 items-center">
 
                         <img
@@ -41,6 +41,7 @@ export default function Cart({ cartItems, onViewHome, onRemoveItem, onIncrease, 
 
                             <p>Price: ${item.price}</p>
                             <p>Quantity :{item.quantity}</p>
+                            <p>SubTotal: ${item.price * item.quantity}</p>
                             
                         
                         </div>
@@ -64,7 +65,7 @@ export default function Cart({ cartItems, onViewHome, onRemoveItem, onIncrease, 
                 ))
                 
             )}
-            <p>Total Price :$ {totalPrice}</p>
+            <p>Total Price :$ {totalPrice.toLocaleString()}</p>
         </main>
     );
 }
