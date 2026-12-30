@@ -7,6 +7,7 @@ import Cart from "./pages/Cart";
 import Home from "./pages/Home";
 import Footer from "./components/Footer"
 import Navbar from "./components/Navbar";
+import ProductForm from "./components/ProductForm";
 
 
 function App() {
@@ -65,6 +66,7 @@ function App() {
   return (
     <>
       <Navbar />
+      <ProductForm/>
       
       {currentPage === "home" && (
                 <Home
